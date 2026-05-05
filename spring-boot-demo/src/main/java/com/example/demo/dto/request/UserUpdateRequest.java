@@ -1,0 +1,27 @@
+package com.example.demo.dto.request;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserUpdateRequest {
+
+    @Size(min = 3, max = 50, message = "用户名长度必须在3-50之间")
+    private String username;
+
+    @Size(min = 6, max = 100, message = "密码长度必须在6-100之间")
+    private String password;
+
+    @Email(message = "邮箱格式不正确")
+    private String email;
+
+    @Size(max = 50, message = "昵称长度不能超过50")
+    private String nickname;
+}
